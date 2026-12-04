@@ -33,6 +33,13 @@ interface PlottedCountry {
 const MIN_RADIUS = 4;
 const MAX_RADIUS = 20;
 
+// Apply display labels after resolving the original GA4 location and map point.
+const REGION_DISPLAY_NAMES: Record<string, string> = {
+  HK: 'Hong Kong, China',
+  MO: 'Macao, China',
+  TW: 'Taiwan, China',
+};
+
 function simplifyCountryName(name: string) {
   return name
     .toLowerCase()
@@ -95,11 +102,19 @@ export default function VisitorMap() {
 
     return (stats.countries || [])
       .filter((country) => country?.name && country.name !== '(not set)' && Number.isFinite(country.value) && country.value > 0)
-      .map((country) => ({
-        name: country.name,
-        value: country.value,
-        point: map.points[country.code?.toUpperCase() || ''] || map.points[country.name] || looseLookup.get(simplifyCountryName(country.name)) || null,
-      }))
+      .map((country) => {
+        const point = map.points[country.code?.toUpperCase() || '']
+          || map.points[country.name]
+          || looseLookup.get(simplifyCountryName(country.name))
+          || null;
+        const regionCode = (country.code || point?.[2] || '').toUpperCase();
+
+        return {
+          name: REGION_DISPLAY_NAMES[regionCode] || country.name,
+          value: country.value,
+          point,
+        };
+      })
       .sort((left, right) => right.value - left.value);
   }, [map, stats]);
 
