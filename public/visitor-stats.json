@@ -1,6 +1,11 @@
 {
-  "visitors": 15,
+  "visitors": 22,
   "countries": [
+    {
+      "name": "China",
+      "code": "CN",
+      "value": 9
+    },
     {
       "name": "United States",
       "code": "US",
@@ -12,9 +17,9 @@
       "value": 3
     },
     {
-      "name": "China",
-      "code": "CN",
-      "value": 3
+      "name": "Japan",
+      "code": "JP",
+      "value": 2
     },
     {
       "name": "Hong Kong",
@@ -25,16 +30,11 @@
       "name": "Iran",
       "code": "IR",
       "value": 1
-    },
-    {
-      "name": "Japan",
-      "code": "JP",
-      "value": 1
     }
   ],
   "startDate": "2020-10-14",
   "endDate": "today",
   "hostname": "liangyuxinrainie.github.io",
   "streamId": "",
-  "updatedAt": "2026-12-03T07:16:41.994Z"
+  "updatedAt": "2026-12-04T20:49:34.096Z"
 }
