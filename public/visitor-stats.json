@@ -1,5 +1,5 @@
 {
-  "visitors": 25,
+  "visitors": 26,
   "countries": [
     {
       "name": "China",
@@ -9,7 +9,7 @@
     {
       "name": "United States",
       "code": "US",
-      "value": 7
+      "value": 8
     },
     {
       "name": "Australia",
@@ -41,5 +41,5 @@
   "endDate": "today",
   "hostname": "liangyuxinrainie.github.io",
   "streamId": "",
-  "updatedAt": "2026-12-14T14:01:24.680Z"
+  "updatedAt": "2026-12-18T12:43:05.995Z"
 }
